@@ -218,7 +218,27 @@ async function searchPeople() {
   const {data,error}=await supabase.from("profiles").select("id,username,display_name,avatar_url,is_private,account_mode").ilike("username",term+"%").neq("id",state.user.id).eq("account_mode","normal").eq("is_private",false).limit(20);
   if(error){$("searchResults").innerHTML=`<p class="empty-note">${escapeHTML(friendlyError(error))}</p>`;return;}
   if(!data?.length){$("searchResults").innerHTML='<p class="empty-note">No public profiles found. Try another username.</p>';return;}
-  $("searchResults").innerHTML=data.map(p=>`<article class="person-card">${avatarHTML(p,true)}<div class="person-info"><strong>${escapeHTML(p.display_name||p.username)}</strong><span>@${escapeHTML(p.username)}</span></div><span class="status-pill">Public</span></article>`).join("");
+  const {data:myFollows,error:followError}=await supabase.from("follows").select("following_id,status").eq("follower_id",state.user.id);
+  if(followError){$("searchResults").innerHTML=`<p class="empty-note">${escapeHTML(friendlyError(followError))}</p>`;return;}
+  const followed=new Set((myFollows||[]).map(f=>f.following_id));
+  $("searchResults").innerHTML=data.map(p=>`<article class="person-card">${avatarHTML(p,true)}<div class="person-info"><strong>${escapeHTML(p.display_name||p.username)}</strong><span>@${escapeHTML(p.username)}</span></div><button class="button ${followed.has(p.id)?"button-soft":"button-primary"}" data-follow="${p.id}" type="button">${followed.has(p.id)?"Following":"Follow"}</button></article>`).join("");
+}
+async function toggleFollow(userId, button) {
+  button.disabled=true;
+  try {
+    const {data:existing,error:readError}=await supabase.from("follows").select("follower_id,following_id").eq("follower_id",state.user.id).eq("following_id",userId).maybeSingle();
+    if(readError)throw readError;
+    if(existing){
+      const {error}=await supabase.from("follows").delete().eq("follower_id",state.user.id).eq("following_id",userId);
+      if(error)throw error;
+      button.textContent="Follow";button.className="button button-primary";
+    }else{
+      const {error}=await supabase.from("follows").insert({follower_id:state.user.id,following_id:userId,status:"accepted"});
+      if(error)throw error;
+      button.textContent="Following";button.className="button button-soft";
+    }
+  }catch(error){message("profileMessage",friendlyError(error),true);}
+  finally{button.disabled=false;}
 }
 async function saveProfile(event) {
   event.preventDefault(); const display_name=$("editDisplayName").value.trim(); const bio=$("editBio").value.trim();
@@ -254,6 +274,7 @@ document.addEventListener("click", async (event) => {
   const like=event.target.closest("[data-like]"); if(like){await toggleLike(like.dataset.like,like);return;}
   const del=event.target.closest("[data-delete]"); if(del){await deletePost(del.dataset.delete);return;}
   const comments=event.target.closest("[data-comments]"); if(comments){await openComments(comments.dataset.comments);return;}
+  const follow=event.target.closest("[data-follow]"); if(follow){await toggleFollow(follow.dataset.follow,follow);return;}
   if(event.target.closest("[data-close-modal]")) $("editModal").classList.add("hidden");
   if(event.target.closest("[data-close-comments]")) $("commentsModal").classList.add("hidden");
 });
