@@ -306,10 +306,3 @@ if(session){
   try{await loadOwnProfile();showApp(true);await loadFeed();}
   catch(error){message("authMessage",friendlyError(error),true);showApp(false);}
 }
-supabase.auth.onAuthStateChange(async (_event,session)=>{
-  if(!session){state.user=null;state.profile=null;showApp(false);return;}
-  if(state.user?.id===session.user.id)return;
-  state.user=session.user;
-  try{await loadOwnProfile();showApp(true);await loadFeed();}
-  catch(error){showApp(false);message("authMessage",friendlyError(error),true);}
-});
