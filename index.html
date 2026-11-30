@@ -1,102 +1,109 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101018">
-  <title>Thoughtly — Share your thoughts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5ec">
+  <meta name="description" content="Thoughtly — a quieter place to share your thoughts.">
+  <title>Thoughtly — A little space for a lot of thoughts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
-    <a class="logo" href="#">thoughtly<span>.</span></a>
-    <span class="tagline">A place for your thoughts.</span>
-    <button id="logoutBtn" class="secondary hidden">Log out</button>
+    <a class="brand" href="#" aria-label="Thoughtly home"><span class="brand-mark">t</span><span>thoughtly<span class="brand-dot">.</span></span></a>
+    <div class="topbar-right">
+      <span class="topline">A little space for a lot of thoughts.</span>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
+      <button id="logoutBtn" class="button button-soft hidden" type="button">Log out</button>
+    </div>
   </header>
 
   <main>
-    <section id="authSection" class="auth-card">
-      <h1>Welcome to Thoughtly.</h1>
-      <p class="muted">A little space for a lot of thoughts.</p>
-
-      <div class="tabs">
-        <button id="loginTab" class="tab active">Log in</button>
-        <button id="signupTab" class="tab">Sign up</button>
+    <section id="authSection" class="auth-layout">
+      <div class="auth-intro">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR CORNER OF THE INTERNET</span>
+        <h1>Good thoughts<br><em>grow here.</em></h1>
+        <p>A calmer place to share what’s on your mind, discover ideas, and connect through the little things.</p>
+        <div class="intro-note"><span class="note-icon">✳</span><span>Thoughtful by design. Kind by default.</span></div>
+        <div class="leaf-art" aria-hidden="true"><span>✳</span><span>❋</span><span>✦</span></div>
       </div>
-
-      <form id="authForm">
-        <div id="usernameField" class="hidden">
-          <label for="username">Username</label>
-          <input id="username" type="text"
-            placeholder="Choose a username"
-            minlength="3" maxlength="24"
-            pattern="[A-Za-z0-9_]+"
-            autocomplete="username">
-        </div>
-
-        <label for="email">Email</label>
-        <input id="email" type="email"
-          placeholder="you@example.com"
-          autocomplete="email" required>
-
-        <label for="password">Password</label>
-        <input id="password" type="password"
-          placeholder="Your password"
-          minlength="6"
-          autocomplete="current-password" required>
-
-        <button id="authSubmit" class="primary full" type="submit">
-          Log in
-        </button>
-      </form>
-
-      <p id="authMessage" class="message" role="status"></p>
+      <section class="auth-card">
+        <div class="auth-heading"><span class="mini-mark">t.</span><div><h2 id="authTitle">Welcome back</h2><p id="authSubtitle">Pick up where your thoughts left off.</p></div></div>
+        <div class="auth-tabs"><button id="loginTab" class="auth-tab active" type="button">Log in</button><button id="signupTab" class="auth-tab" type="button">Create account</button></div>
+        <form id="authForm">
+          <div id="usernameField" class="field hidden"><label for="username">Username</label><input id="username" type="text" placeholder="e.g. sunnydays" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username"></div>
+          <div id="displayNameField" class="field hidden"><label for="displayName">Display name</label><input id="displayName" type="text" placeholder="What should people call you?" maxlength="40"></div>
+          <div class="field"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+          <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required></div>
+          <p id="modeNotice" class="mode-notice">New accounts start private in the safe-by-default Kids mode. This prototype is for test accounts only.</p>
+          <button id="authSubmit" class="button button-primary button-wide" type="submit">Log in <span>↗</span></button>
+        </form>
+        <p id="authMessage" class="form-message" role="status"></p>
+        <p class="auth-terms">By continuing, you agree to use Thoughtly respectfully. Be kind. Keep personal information private.</p>
+      </section>
     </section>
 
-    <section id="appSection" class="hidden">
-      <div class="welcome">
-        <div>
-          <p class="muted">YOUR COMMUNITY</p>
-          <h1>What's on your mind?</h1>
-        </div>
-        <div class="user-pill">
-          <span class="avatar">✦</span>
-          <span id="currentUsername"></span>
-        </div>
-      </div>
+    <section id="appSection" class="app-layout hidden">
+      <aside class="sidebar">
+        <a class="brand sidebar-brand" href="#"><span class="brand-mark">t</span><span>thoughtly<span class="brand-dot">.</span></span></a>
+        <div class="side-label">YOUR SPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="feed" type="button"><span class="nav-icon">⌂</span> Home feed</button>
+          <button class="nav-item" data-view="search" type="button"><span class="nav-icon">⌕</span> Discover</button>
+          <button class="nav-item" data-view="profile" type="button"><span class="nav-icon">◉</span> My profile</button>
+          <button class="nav-item" data-view="settings" type="button"><span class="nav-icon">⚙</span> Settings</button>
+        </nav>
+        <div class="sidebar-bottom"><div class="privacy-card"><span class="privacy-icon">✳</span><strong>A little reminder</strong><p>Share ideas, not private details. Your safety matters.</p></div><div class="sidebar-user"><div id="sideAvatar" class="avatar avatar-small">T</div><div class="sidebar-user-copy"><strong id="sideDisplayName">Your account</strong><span id="sideUsername">@username</span></div><button id="sideLogout" class="tiny-icon" type="button" title="Log out">↗</button></div></div>
+      </aside>
 
-      <section class="composer">
-        <h2>Share a thought</h2>
-        <form id="postForm">
-          <textarea id="postContent"
-            placeholder="Write something worth sharing..."
-            maxlength="1000" required></textarea>
-          <div class="composer-bottom">
-            <span class="muted">Up to 1,000 characters</span>
-            <button class="primary" type="submit">Publish thought</button>
+      <div class="main-column">
+        <div class="mobile-heading"><a class="brand" href="#"><span class="brand-mark">t</span><span>thoughtly<span class="brand-dot">.</span></span></a><button id="mobileThemeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button></div>
+        <section id="feedView" class="view active">
+          <div class="page-heading"><div><span class="eyebrow">A FRESH PERSPECTIVE</span><h1>Your little corner.</h1><p>What’s growing in your mind today?</p></div><div class="date-chip"><span>✳</span> YOUR FEED</div></div>
+          <section class="composer panel">
+            <div class="composer-top"><div id="composerAvatar" class="avatar">T</div><div><strong>Plant a thought</strong><span>Something on your mind?</span></div></div>
+            <form id="postForm"><textarea id="postContent" maxlength="1000" placeholder="Start with a thought..." required></textarea><div class="composer-footer"><span id="charCount">0 / 1,000</span><button class="button button-primary" type="submit">Share thought <span>↗</span></button></div></form>
+            <p id="postMessage" class="form-message" role="status"></p>
+          </section>
+          <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY</span><h2>Growing thoughts</h2></div><button id="refreshBtn" class="text-button" type="button">↻ Refresh</button></div>
+          <div id="posts" class="posts-list"><div class="loading-card panel"><span class="loader"></span> Gathering thoughts...</div></div>
+        </section>
+
+        <section id="searchView" class="view">
+          <div class="page-heading"><div><span class="eyebrow">FIND YOUR PEOPLE</span><h1>Discover.</h1><p>Look for public profiles and new perspectives.</p></div></div>
+          <div class="panel search-panel"><label for="searchInput">Search usernames</label><div class="search-box"><span>⌕</span><input id="searchInput" type="search" maxlength="24" placeholder="Search by username..."><button id="searchBtn" class="button button-primary" type="button">Search</button></div><p class="helper-text">Private profiles and Kids-mode accounts are not shown in discovery.</p></div>
+          <div id="searchResults" class="people-list"><p class="empty-note">Search for a username to get started.</p></div>
+        </section>
+
+        <section id="profileView" class="view">
+          <div class="page-heading"><div><span class="eyebrow">YOUR STORY</span><h1>My profile.</h1><p>A little space that’s yours.</p></div><button id="editProfileBtn" class="button button-soft" type="button">Edit profile</button></div>
+          <div id="profileCard" class="profile-card panel"></div>
+          <div class="section-heading"><div><span class="eyebrow">YOUR WORDS</span><h2>Your thoughts</h2></div></div>
+          <div id="myPosts" class="posts-list"></div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="page-heading"><div><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>Settings.</h1><p>Small details, your way.</p></div></div>
+          <div class="settings-stack">
+            <section class="panel settings-card"><div class="settings-title"><span class="settings-symbol">◉</span><div><h2>Account & privacy</h2><p>Manage your profile visibility.</p></div></div><div class="setting-row"><div><strong>Private profile</strong><span>Only approved followers can see your posts.</span></div><label class="switch"><input id="privateToggle" type="checkbox" checked><span class="switch-track"></span></label></div><div class="setting-row"><div><strong>Account mode</strong><span id="modeDescription">Private-by-default Kids mode.</span></div><span id="modeBadge" class="status-pill">Kids mode</span></div><p class="helper-text">Account mode and age verification cannot be changed from this screen. Do not use real children's personal information in this prototype.</p></section>
+            <section class="panel settings-card"><div class="settings-title"><span class="settings-symbol">☼</span><div><h2>Appearance</h2><p>Make Thoughtly feel like yours.</p></div></div><div class="setting-row"><div><strong>Dark appearance</strong><span>Switch between light and dark themes.</span></div><label class="switch"><input id="darkToggle" type="checkbox"><span class="switch-track"></span></label></div></section>
+            <section class="panel settings-card"><div class="settings-title"><span class="settings-symbol">⌁</span><div><h2>Your session</h2><p>You're in control of your account.</p></div></div><button id="settingsLogout" class="button button-danger" type="button">Log out</button></section>
           </div>
-        </form>
-        <p id="postMessage" class="message" role="status"></p>
-      </section>
-
-      <section class="feed">
-        <div class="feed-heading">
-          <h2>Community feed</h2>
-          <button id="refreshBtn" class="secondary">Refresh</button>
-        </div>
-        <div id="posts">
-          <p class="muted">Loading thoughts...</p>
-        </div>
-      </section>
+        </section>
+      </div>
+      <aside class="right-rail"><div class="rail-card panel"><span class="eyebrow">A THOUGHT TO KEEP</span><div class="quote-mark">“</div><p>Small thoughts can grow into wonderful things.</p><span class="quote-leaf">✳</span></div><div class="rail-card panel rail-guidelines"><span class="eyebrow">OUR LITTLE GUIDELINES</span><div><span>01</span><p>Be kind to one another.</p></div><div><span>02</span><p>Keep personal details private.</p></div><div><span>03</span><p>Share things that make you think.</p></div></div><p class="rail-footer">Thoughtly · Made for thoughtful moments.</p></aside>
     </section>
   </main>
 
-  <footer>
-    <a class="logo" href="#">thoughtly<span>.</span></a>
-    <p>Made for people with something to say.</p>
-  </footer>
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle"><div class="modal-backdrop" data-close-modal></div><section class="modal-card"><div class="modal-heading"><div><span class="eyebrow">YOUR SPACE</span><h2 id="editTitle">Edit your profile</h2></div><button class="icon-btn" data-close-modal type="button" aria-label="Close">×</button></div><form id="profileForm"><div class="field"><label for="editDisplayName">Display name</label><input id="editDisplayName" maxlength="40" required></div><div class="field"><label for="editBio">A little about you</label><textarea id="editBio" maxlength="160" placeholder="A few words about your interests..."></textarea></div><div class="field"><label for="avatarFile">Profile photo</label><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp"><span class="helper-text">Optional · JPG, PNG or WebP · Max 2 MB</span></div><div class="modal-actions"><button class="button button-soft" data-close-modal type="button">Cancel</button><button class="button button-primary" type="submit">Save changes</button></div><p id="profileMessage" class="form-message" role="status"></p></form></section></div>
 
+  <div id="commentsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="commentsTitle"><div class="modal-backdrop" data-close-comments></div><section class="modal-card comments-card"><div class="modal-heading"><div><span class="eyebrow">CONVERSATION</span><h2 id="commentsTitle">Thoughtful replies</h2></div><button class="icon-btn" data-close-comments type="button" aria-label="Close">×</button></div><div id="commentsList" class="comments-list"></div><form id="commentForm" class="comment-form"><input id="commentContent" maxlength="500" placeholder="Write a kind reply..." required><button class="button button-primary" type="submit">Reply</button></form><p id="commentMessage" class="form-message" role="status"></p></section></div>
+
+  <footer class="site-footer"><span class="brand-mini">thoughtly<span>.</span></span><span>A calmer corner of the internet.</span></footer>
   <script type="module" src="script.js"></script>
 </body>
 </html>
