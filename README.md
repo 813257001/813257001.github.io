@@ -33,4 +33,4 @@ This is a prototype, not a production-ready service for children. Do not invite 
 
 ## Deploying the V2 branch
 
-V2 is being developed on the `thoughtly-v2` branch. The existing `main` branch and current live site remain unchanged until you review and merge the changes.
+V2 is being developed on the `thoughtly-v2` branch. The existing `main` branch and current live site remain unchanged until I review and merge the changes.
