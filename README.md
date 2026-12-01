@@ -24,8 +24,8 @@ Thoughtly V3 carries forward the V2 responsive sage-and-cream social prototype a
 
 ## Supabase setup
 1. Run supabase/age-assurance.sql in the Supabase SQL Editor.
-2. Deploy supabase/functions/age-assurance/index.ts as the age-assurance Edge Function.
-3. Configure Edge Function secrets SUPABASE_URL, SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in Supabase. Never put the service-role key in browser code, GitHub, or chat.
+2. From the repository root, deploy the function with `supabase functions deploy age-assurance` after linking the Supabase project with the Supabase CLI.
+3. Configure Edge Function secrets in the Supabase Dashboard or with the CLI. SUPABASE_URL and SUPABASE_ANON_KEY are normally available in the Edge Function environment; set SUPABASE_SERVICE_ROLE_KEY as a secret. Never put the service-role key in browser code, GitHub, or chat.
 4. Leave THOUGHTLY_AGE_DEMO_MODE unset except for a controlled, temporary test. If enabled, anyone able to access that deployment can self-select a demo age band; it is not safe for production.
 5. Run supabase/avatar-storage.sql once if avatar storage has not already been configured.
 
