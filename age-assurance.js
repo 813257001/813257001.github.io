@@ -64,5 +64,5 @@ byId("runAgeDemo")?.addEventListener("click", async () => {
   }
 });
 
-client.auth.onAuthStateChange(() => { void refreshAgeStatus(); });
+client.auth.onAuthStateChange(() => { queueMicrotask(() => { void refreshAgeStatus(); }); });
 await refreshAgeStatus();
